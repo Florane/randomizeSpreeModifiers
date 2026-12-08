@@ -4,33 +4,33 @@ dofile(ModPath .. "randomlib.lua")
 local debug = true
 
 if not RandomizeSpreeModifiers then
-    _G.RandomizeSpreeModifiers = _G.RandomizeSpreeModifiers or {}
-    RandomizeSpreeModifiers._save_path = SavePath .. "RandomizeSpreeModifiers.txt"
-    RandomizeSpreeModifiers.settings = {
-        loud = true,
-        stealth = false,
+	_G.RandomizeSpreeModifiers = _G.RandomizeSpreeModifiers or {}
+	RandomizeSpreeModifiers._save_path = SavePath .. "RandomizeSpreeModifiers.txt"
+	RandomizeSpreeModifiers.settings = {
+		loud = true,
+		stealth = false,
 		forced = false
-    }
+	}
 	tweak_data.crime_spree.modifiers.forced = {} -- Removes the non-repeating forced modifiers as they are not needed, and they could screw with mods that add new repeated modifiers
 
-    function RandomizeSpreeModifiers:load()
-        local file = io.open(self._save_path, "r")
-        if file then
-            RandomizeSpreeModifiers.seed = tonumber(file:read("n"))
-        end
+	function RandomizeSpreeModifiers:load()
+		local file = io.open(self._save_path, "r")
+		if file then
+			RandomizeSpreeModifiers.seed = tonumber(file:read("n"))
+		end
 		if RandomizeSpreeModifiers.seed == nil then RandomizeSpreeModifiers.seed = tonumber(os.time()+os.clock()*1000000) end
 		if debug then log("RSM >> loaded seed"..tonumber(RandomizeSpreeModifiers.seed)) end
 		RandomNumber:set_seed(RandomizeSpreeModifiers.seed)
-    end
+	end
 
-    function RandomizeSpreeModifiers:save()
-        local file = io.open(self._save_path, "w")
+	function RandomizeSpreeModifiers:save()
+		local file = io.open(self._save_path, "w")
 		if not RandomizeSpreeModifiers.seed then RandomizeSpreeModifiers:load() end
-        if file then
-            file:write(RandomNumber:get_seed())
-        end
+		if file then
+			file:write(RandomNumber:get_seed())
+		end
 		if debug then log("RSM >> saved seed"..tonumber(RandomNumber:get_seed())) end
-    end
+	end
 
 	function RandomizeSpreeModifiers:get_random(x)
 		return (RandomNumber:get_random_32()%x)+1
@@ -114,7 +114,7 @@ end)
 
 Hooks:PostHook(CrimeSpreeManager, "load", "modify_tweakdata_on_load", function (self, version)
 	if debug then log("RSM >> load") end
-    RandomizeSpreeModifiers:load()
+	RandomizeSpreeModifiers:load()
 end)
 
 Hooks:PostHook(CrimeSpreeManager, "select_modifier", "randomize_on_select_modifier", function (self)
@@ -126,16 +126,16 @@ end)
 Hooks:PostHook(CrimeSpreeManager, "start_crime_spree", "randomize_on_start_crime_spree", function (self, version)
 	if debug then log("RSM >> save start") end
 	RandomNumber:get_random_32()
-    RandomizeSpreeModifiers:save()
+	RandomizeSpreeModifiers:save()
 end)
 
 Hooks:Add("MenuManagerBuildCustomMenus","MenuManagerBuildCustomMenusRSM", function (menu_manager, nodes)
-    AutoMenuBuilder:load_settings(RandomizeSpreeModifiers.settings, "RandomizeSpreeModifiersSettings")
-    AutoMenuBuilder:create_menu_from_table(nodes, RandomizeSpreeModifiers.settings, "RandomizeSpreeModifiersSettings", "blt_options")
+	AutoMenuBuilder:load_settings(RandomizeSpreeModifiers.settings, "RandomizeSpreeModifiersSettings")
+	AutoMenuBuilder:create_menu_from_table(nodes, RandomizeSpreeModifiers.settings, "RandomizeSpreeModifiersSettings", "blt_options")
 end)
 
 Hooks:Add("LocalizationManagerPostInit", "LocalizationManagerPostInitRSM", function (loc)
-    loc:add_localized_strings({
-        ["menu_RandomizeSpreeModifiersSettings"] = "Randomize Spree Modifiers"
-    })
+	loc:add_localized_strings({
+		["menu_RandomizeSpreeModifiersSettings"] = "Randomize Spree Modifiers"
+	})
 end)

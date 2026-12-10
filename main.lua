@@ -34,15 +34,13 @@ if not RandomizeSpreeModifiers then
 
 	function RandomizeSpreeModifiers:load()
 		local file = io.open(self._save_path, "r")
-		if file then
-			RandomizeSpreeModifiers.seed = tonumber(file:read("*l"))
-			RandomizeSpreeModifiers.queues.loud:decode_csv(file:read("*l"))
-			RandomizeSpreeModifiers.queues.stealth:decode_csv(file:read("*l"))
-			RandomizeSpreeModifiers.queues.forced:decode_csv(file:read("*l"))
-		end
-		if RandomizeSpreeModifiers.seed == nil then RandomizeSpreeModifiers.seed = tonumber(os.time()+os.clock()*1000000) end
-		if debug then log("RSM >> loaded seed"..tonumber(RandomizeSpreeModifiers.seed)) end
-		RandomNumber:set_seed(RandomizeSpreeModifiers.seed)
+		if not file then return end
+		local seed = tonumber(file:read("*l"))
+		RandomizeSpreeModifiers.queues.loud:decode_csv(file:read("*l"))
+		RandomizeSpreeModifiers.queues.stealth:decode_csv(file:read("*l"))
+		RandomizeSpreeModifiers.queues.forced:decode_csv(file:read("*l"))
+		if debug then log("RSM >> loaded seed "..tostring(seed)) end
+		RandomNumber:set_seed(seed)
 		file:close()
 	end
 

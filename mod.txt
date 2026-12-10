@@ -4,7 +4,7 @@
 	"description" : "Randomize Spree modifiers",
 	"author" : " no",
 	"image" : "icon.png",
-	"version" : "2.0.0",
+	"version" : "2.1.0",
 	"priority" : 0,
 	"color" : "0.298 0.698 0.760",
 	"hooks" : [

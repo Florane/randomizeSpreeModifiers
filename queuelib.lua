@@ -31,7 +31,6 @@ function Queue:encode_csv()
 end
 
 function Queue:decode_csv(csvstring)
-	log("Queue: " .. (csvstring or "nil"))
 	if not csvstring then return end
 	local iter = string.gmatch(csvstring,"(.-),")
 	self.size = tonumber(iter() or self.size)

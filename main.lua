@@ -2,7 +2,7 @@ dofile(ModPath .. "automenubuilder.lua")
 dofile(ModPath .. "randomlib.lua")
 dofile(ModPath .. "queuelib.lua")
 
-local debug = true
+local debug = false
 
 if not RandomizeSpreeModifiers then
 	_G.RandomizeSpreeModifiers = _G.RandomizeSpreeModifiers or {}

@@ -3,6 +3,13 @@ dofile(ModPath .. "randomlib.lua")
 dofile(ModPath .. "queuelib.lua")
 
 local debug = false
+do
+	local file = io.open(ModPath .. "debug.txt")
+	if file then
+		debug = true
+		file:close()
+	end
+end
 
 if not RandomizeSpreeModifiers then
 	_G.RandomizeSpreeModifiers = _G.RandomizeSpreeModifiers or {}

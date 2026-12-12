@@ -1,7 +1,7 @@
 Queue = Queue or {size = 1, i = 1, max_size = 7}
 
 function Queue:push(item)
-	if self.size == 0 then return end
+	if self.size <= 0 then return end
 	self[self.i] = item
 	self.i = self.i + 1
 	if self.i > self.size then self.i = 1 end

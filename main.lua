@@ -42,6 +42,14 @@ if not RandomizeSpreeModifiers then
 		if debug then log("RSM >> loaded seed "..tostring(seed)) end
 		RandomNumber:set_seed(seed)
 		file:close()
+
+		if debug then
+			log("RSM STATE: ")
+			log("  " .. string.format("%d",seed))
+			log("  loud:	" .. RandomizeSpreeModifiers.queues.loud:encode_csv())
+			log("  stealth:" .. RandomizeSpreeModifiers.queues.stealth:encode_csv())
+			log("  forced:	" .. RandomizeSpreeModifiers.queues.forced:encode_csv())
+		end
 	end
 
 	function RandomizeSpreeModifiers:save()
@@ -63,9 +71,10 @@ end
 
 Hooks:OverrideFunction(CrimeSpreeManager, "_get_modifiers", function(self, table_name, max_count, add_repeating)
 	--hotreload init
-	RandomizeSpreeModifiers.queues.loud.size = loud_size
-	RandomizeSpreeModifiers.queues.stealth.size = stealth_size
-	RandomizeSpreeModifiers.queues.forced.size = forced_size
+	if debug then log("RSM >> size " .. tostring(RandomizeSpreeModifiers.settings.loud_size) .. tostring(RandomizeSpreeModifiers.settings.stealth_size) .. tostring(RandomizeSpreeModifiers.settings.forced_size)) end
+	RandomizeSpreeModifiers.queues.loud.size = RandomizeSpreeModifiers.settings.loud_size - 1
+	RandomizeSpreeModifiers.queues.stealth.size = RandomizeSpreeModifiers.settings.stealth_size - 1
+	RandomizeSpreeModifiers.queues.forced.size = RandomizeSpreeModifiers.settings.forced_size - 1
 	RandomizeSpreeModifiers.queues.current = table_name
 
 	local temp_seed = RandomNumber:get_seed()
@@ -179,6 +188,7 @@ Hooks:PostHook(CrimeSpreeManager, "start_crime_spree", "randomize_on_start_crime
 end)
 
 Hooks:PostHook(CrimeSpreeManager, "reset_crime_spree", "reset_queues_reset_crime_spree", function (self)
+	if debug then log("RSM >> reset") end
 	RandomizeSpreeModifiers.queues.loud:clear()
 	RandomizeSpreeModifiers.queues.stealth:clear()
 	RandomizeSpreeModifiers.queues.forced:clear()

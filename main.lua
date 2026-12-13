@@ -35,7 +35,7 @@ if not RandomizeSpreeModifiers then
 	RandomizeSpreeModifiers.queues.loud = Queue:new{size = 1,i = 1}
 	RandomizeSpreeModifiers.queues.stealth = Queue:new{size = 1,i = 1}
 	RandomizeSpreeModifiers.queues.forced = Queue:new{size = 1,i = 1}
-	RandomizeSpreeModifiers.queues.current = ""
+	RandomizeSpreeModifiers.queues.current = "forced"
 
 	tweak_data.crime_spree.modifiers.forced = {} -- Removes the non-repeating forced modifiers as they are not needed, and they could screw with mods that add new repeated modifiers
 
@@ -183,7 +183,7 @@ end)
 Hooks:PostHook(CrimeSpreeManager, "select_modifier", "randomize_on_select_modifier", function (self, modifier_id)
 	if debug then log("RSM >> save select") end
 	--but that hacky solution allows to select for similiar modifiers when removing them
-	RandomizeSpreeModifiers.queues[RandomizeSpreeModifiers.queues.current]:push(RandomizeSpreeModifiers.id_to_class[modifier_id])
+	RandomizeSpreeModifiers.queues[RandomizeSpreeModifiers.queues.current or "forced"]:push(RandomizeSpreeModifiers.id_to_class[modifier_id])
 	RandomNumber:get_random_32()
 	RandomizeSpreeModifiers:save()
 end)

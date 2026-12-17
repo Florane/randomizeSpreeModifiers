@@ -127,7 +127,7 @@ Hooks:OverrideFunction(CrimeSpreeManager, "_get_modifiers", function(self, table
 
 	local erase = {}
 	for i,v in ipairs(modifiers_table) do
-		if #erase >= #modifiers_table then break end
+		if #erase >= #modifiers_table-1 then break end
 		if RandomizeSpreeModifiers.queues[table_name]:contains(v.class) then
 			if debug then log("RSM REMOVE " .. tostring(v.class) .. " " .. tostring(i)) end
 			table.insert(erase,i)
